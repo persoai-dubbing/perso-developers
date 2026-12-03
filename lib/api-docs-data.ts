@@ -1015,7 +1015,7 @@ export const dubbingCategory: ApiCategory = {
                   LINNET_3: "Keeps the original manner of speech.",
                   LINNET_4: "Balanced delivery that follows the context. Default when omitted.",
                   FINCH: "Simplified basic dubbing. Pro plan and above (403 VT40314 otherwise).",
-                  NIGHTINGALE: "Multi-dimensional emotional expression. Pro plan and above, priced separately; no lip sync, SRT, RED speed, voice change or per-sentence regeneration (400 VT40918).",
+                  NIGHTINGALE: "Multi-dimensional emotional expression. Starter plan and above (403 VT40314 on Free), priced separately; no lip sync, SRT, RED speed, voice change or per-sentence regeneration (400 VT40918).",
                 },
                 description:
                   "TTS model for this language. If omitted, LINNET_4 is used, or ORIOLE when the language does not support LINNET_4. " +
@@ -1081,7 +1081,7 @@ export const dubbingCategory: ApiCategory = {
               LINNET_3: "Keeps the original manner of speech.",
               LINNET_4: "Balanced delivery that follows the context. Default when omitted.",
               FINCH: "Simplified basic dubbing. Pro plan and above (403 VT40314 otherwise).",
-              NIGHTINGALE: "Multi-dimensional emotional expression. Pro plan and above, priced separately; no lip sync, SRT, RED speed, voice change or per-sentence regeneration (400 VT40918).",
+              NIGHTINGALE: "Multi-dimensional emotional expression. Starter plan and above (403 VT40314 on Free), priced separately; no lip sync, SRT, RED speed, voice change or per-sentence regeneration (400 VT40918).",
             },
           },
           {
@@ -1145,7 +1145,7 @@ export const dubbingCategory: ApiCategory = {
         {
           code: "VT40314",
           status: 403,
-          description: "The TTS model is not available on the plan (FINCH and NIGHTINGALE require Pro or above)",
+          description: "The TTS model is not available on the plan (FINCH requires Pro or above; NIGHTINGALE requires Starter or above)",
         },
         {
           code: "VT40022",
