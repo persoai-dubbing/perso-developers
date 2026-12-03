@@ -23,6 +23,14 @@ export interface ChangelogEntry {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-03",
+    version: "1.0.19",
+    kind: "Changed",
+    area: "Dubbing API",
+    summary: "NIGHTINGALE is available from the Starter plan (previously documented as Pro and above). Free plans get 403 VT40314.",
+    href: "/docs/dubbing#translate",
+  },
+  {
     date: "2026-10-22",
     version: "1.0.18",
     kind: "Added",
