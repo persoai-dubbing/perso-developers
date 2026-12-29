@@ -165,6 +165,7 @@ async function getUserMaskedApiKeys(request: NextRequest): Promise<string[]> {
 /**
  * 현재 사용자의 API Key + userSeq로 필터 범위를 결정.
  * selectedKeys가 있으면 사용자 키와 교집합, 없으면 사용자의 전체 키 반환.
+ * userSeq와 API Key가 모두 없으면 사용자를 특정할 수 없으므로 에러 (라우트는 빈 결과 반환).
  */
 export async function resolveUserContext(
   request: NextRequest,
@@ -182,6 +183,10 @@ export async function resolveUserContext(
     const selectedMasked = selectedKeys.map(maskApiKey);
     const filtered = selectedMasked.filter((k) => userMaskedKeys.includes(k));
     apiKeys = filtered.length > 0 ? filtered : userMaskedKeys;
+  }
+
+  if (userSeq == null && apiKeys.length === 0) {
+    throw new Error("Unable to identify user: no userSeq and no active API keys");
   }
 
   return { apiKeys, userSeq: userSeq ?? undefined };
