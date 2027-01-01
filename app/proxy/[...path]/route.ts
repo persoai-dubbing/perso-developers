@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveProxyPath } from "@/lib/proxy-allowlist";
 
 async function refreshAccessToken(
   backendUrl: string,
@@ -54,7 +55,14 @@ async function proxyRequest(
   }
 
   const { path } = await params;
-  const targetPath = `/${path.join("/")}`;
+  const targetPath = resolveProxyPath(request.method, path);
+  if (!targetPath) {
+    return NextResponse.json(
+      { code: "NOT_FOUND", message: "Endpoint not found. Check the path and its parameters." },
+      { status: 404 }
+    );
+  }
+
   const queryString = request.nextUrl.search;
   const url = `${backendUrl}${targetPath}${queryString}`;
   console.log(`[PROXY] ${request.method} ${url}`);
